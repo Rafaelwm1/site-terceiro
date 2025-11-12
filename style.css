@@ -1,0 +1,805 @@
+/* Estilos básicos */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #a93131, #5a0e0e);
+    color: white;
+}
+
+/* Cabeçalho e Navegação */
+header {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: background-color 0.3s, transform 0.2s;
+    background-color: rgba(137, 17, 17, 0.8);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Conteúdo Principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.content {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.active {
+    display: block;
+}
+
+h1,
+h2 {
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+p {
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* Botão Instagram Extra */
+.instagram-button.extra {
+    position: fixed;
+    bottom: 438px;
+    /* 60px acima do botão original (378px + 60px) */
+    left: 20px;
+    background-color: #E1306C;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.instagram-button.extra:hover {
+    transform: scale(1.1);
+}
+
+.instagram-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Botão TikTok Extra */
+.tiktok-button.extra {
+    position: fixed;
+    bottom: 498px;
+    /* 60px acima do botão original (438px + 60px) */
+    left: 20px;
+    background-color: #000;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.tiktok-button.extra:hover {
+    transform: scale(1.1);
+}
+
+.tiktok-icon {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* Container geral fixado */
+.social-container {
+    position: fixed;
+    bottom: 10px;
+    /* Mais próximo da borda inferior */
+    left: 20px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column-reverse;
+    /* Inverte a ordem: balão embaixo, botões acima */
+    align-items: center;
+}
+
+/* Botão principal (balão de conversa) */
+.social-icon {
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Botões ocultos que aparecem sobre o principal */
+.social-buttons-hidden {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    /* Espaço entre os botões e o balão */
+    opacity: 0;
+    transform: translateY(30px);
+    /* Começam mais abaixo */
+    transition: all 0.4s ease-in-out;
+    pointer-events: none;
+}
+
+.social-container:hover .social-buttons-hidden {
+    opacity: 1;
+    transform: translateY(0);
+    /* Rolam para cima */
+    pointer-events: auto;
+}
+
+/* Estilo dos botões das redes sociais */
+.social-buttons-hidden a {
+    width: 45px;
+    height: 45px;
+    display: block;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.social-buttons-hidden a:hover {
+    transform: scale(1.15);
+}
+
+.social-buttons-hidden img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+
+
+
+
+/* Contagem Regressiva */
+#countdown {
+    font-size: 2em;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+.instagram-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 2px solid #E1306C;
+}
+
+.instagram-button:hover {
+    transform: scale(1.1);
+}
+
+.instagram-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+
+.countdown-item {
+    margin: 0 10px;
+}
+
+/* Botões */
+.btn {
+    background-color: #1b4d1d;
+    border: none;
+    color: white;
+    padding: 12px 28px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: #294e2b;
+    transform: scale(1.05);
+}
+
+/* Conteúdo Principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.content {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    display: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    /* Centraliza o conteúdo de texto */
+}
+
+.active {
+    display: block;
+}
+
+.turma-foto {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    /* Centraliza horizontalmente */
+}
+
+.justificado {
+    text-align: justify;
+}
+
+/* Estilos para a Loja */
+.produtos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.produto {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    width: 200px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para o Formulário de Contato */
+.contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contato-form input,
+.contato-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contato-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* Estilos da Galeria de Produtos */
+/* Estilos da Galeria de Produtos */
+.produtos-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Quatro colunas */
+    gap: 20px;
+    justify-items: center;
+    /* Centraliza os itens na grid */
+    padding: 20px 0;
+}
+
+.produtos-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Quatro colunas */
+    gap: 4px;
+    /* Espaço reduzido entre os produtos */
+    justify-items: center;
+    /* Centraliza os itens na grid */
+    padding: 20px 0;
+}
+
+.produtos-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Quatro colunas */
+    gap: 4px;
+    /* Espaço reduzido entre os produtos */
+    justify-items: center;
+    /* Centraliza os itens na grid */
+    padding: 20px 0;
+}
+
+.produto {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 10px;
+    /* Reduz a margem interna para aproximar os produtos */
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+    width: 100%;
+    max-width: 180px;
+    /* Reduz a largura máxima para compactar as colunas */
+}
+
+.produto:hover {
+    transform: scale(1.05);
+}
+
+
+#countdown {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ffffff;
+    /* verde de celebração */
+    text-align: center;
+    margin-top: 20px;
+}
+
+#countdown:empty::before {
+    content: "🎉 ENFIM FORMADOS! FIM! 🎓";
+}
+
+
+.galeria-sobre {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    /* controla quantas cabem por linha */
+    gap: 5px;
+    /* espaçamento fixo entre as imagens */
+    justify-items: center;
+    /* centraliza as imagens no grid */
+}
+
+.galeria-sobre img {
+    width: 500px;
+    /* largura fixa */
+    height: 600;
+    /* altura fixa (quadrado perfeito) */
+    object-fit: cover;
+    /* mantém o enquadramento sem distorcer */
+    border-radius: 10px;
+    /* bordas arredondadas (opcional) */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-sobre img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+
+
+.produto img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    /* Ajusta o espaçamento inferior da imagem */
+}
+
+
+.contato-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contato-form input,
+.contato-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.contato-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* Estilos para a Área de Upload */
+.upload-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 102, 204, 0.8);
+    color: white;
+    font-size: 16px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+}
+
+.upload-label:hover {
+    background-color: rgba(0, 102, 204, 1);
+    transform: scale(1.05);
+}
+
+.upload-icon {
+    font-size: 24px;
+    margin-right: 8px;
+}
+
+.upload-input {
+    display: none;
+    /* Oculta o input padrão */
+}
+
+/* Estilos para a Galeria */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Estilos para a Área de Upload */
+.upload-drop-area {
+    border: 2px dashed #cccccc;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    transition: background-color 0.3s, border-color 0.3s;
+    cursor: pointer;
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: rgba(240, 240, 240, 0.8);
+}
+
+.upload-drop-area:hover {
+    background-color: rgba(240, 240, 240, 1);
+    border-color: #999999;
+}
+
+.upload-icon-img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.upload-drop-area p {
+    font-size: 16px;
+    color: #333333;
+    margin: 10px 0;
+}
+
+.upload-link {
+    color: #0066cc;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.upload-input {
+    display: none;
+    /* Esconde o input padrão */
+}
+
+/* Estilos para a Área de Upload */
+.upload-drop-area {
+    border: 2px dashed #cccccc;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    transition: background-color 0.3s, border-color 0.3s;
+    cursor: pointer;
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: rgba(240, 240, 240, 0.8);
+}
+
+.upload-drop-area:hover {
+    background-color: rgba(240, 240, 240, 1);
+    border-color: #999999;
+}
+
+.upload-icon-img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.upload-drop-area p {
+    font-size: 16px;
+    color: #333333;
+    margin: 10px 0;
+}
+
+.upload-link {
+    color: #0066cc;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.upload-input {
+    display: none;
+    /* Esconde o input padrão */
+}
+
+/* Estilos para a Galeria */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.galeria-imagens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.galeria-imagens img {
+    width: 100%;
+    max-width: 200px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.galeria-imagens img:hover {
+    transform: scale(1.05);
+}
+
+
+.galeria-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 20px;
+    /* Aumente o espaço entre as imagens */
+    margin: 20px auto;
+    max-width: 700px;
+    /* Aumente a largura máxima do contêiner */
+}
+
+.galeria-2x2 img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.galeria-2x2 img:hover {
+    transform: scale(1.05);
+}
+
+
+h2 {
+    font-size: 2rem;
+    color: #fffdfd;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+p.justificado {
+    text-align: justify;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ffffff;
+    margin-bottom: 20px;
+    max-width: 800px;
+    /* Limita a largura para melhorar a legibilidade */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+    font-family: 'Roboto', sans-serif;
+    /* Usa uma fonte moderna */
+}
+
+p.justificado::first-line {
+    font-weight: bold;
+}
+
+.container p.justificado {
+    text-indent: 20px;
+    /* Adiciona indentação na primeira linha para um visual elegante */
+}
+
+.container {
+    font-family: 'Roboto', sans-serif;
+    color: #fffdfd;
+}
+
+video.mp4 {
+    width: 100vw;
+    /* largura total da tela */
+    height: 100vh;
+    /* altura total da tela */
+    object-fit: cover;
+    margin: 0;
+    padding: 0;
+    display: block;
+    border: none;
+}
+
+iframe {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+body {
+    background: url('https://i.ibb.co/W4dkD3n7/1000-F-62218998-2sry7-CJwk-Yk-J92f-Ljfsd-XSb-D2-Nehi-ILb-removebg-preview.png') no-repeat right center fixed;
+    background-size: contain;
+    /* Mantém a imagem proporcional e visível */
+    background-color: #8d0202;
+    /* Cor base vermelha */
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    background-position: 78% center;
+    /* Ajuste fino da posição da imagem */
+}
+
+
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    justify-items: center;
+}
+
+.galeria-grid a {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* imagens quadradas */
+    overflow: hidden;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.galeria-grid a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+
+
+
+.container {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.video-box {
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+.video-box video,
+.video-box iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
